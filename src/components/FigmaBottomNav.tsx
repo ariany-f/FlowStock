@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, StyleSheet, TouchableOpacity, Text, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useApp } from '../context/AppContext';
 
 interface FigmaBottomNavProps {
@@ -19,6 +20,10 @@ export const FigmaBottomNav: React.FC<FigmaBottomNavProps> = ({
   invoiceBadgeCount = 0,
 }) => {
   const { theme } = useApp();
+  // Inset inferior: altura da barra de navegação do Android (3 botões ou gestos)
+  // ou do indicador de gestos do iOS. A barra cresce para baixo com o mesmo fundo,
+  // mantendo os ícones sempre acima da área do sistema.
+  const { bottom: bottomInset } = useSafeAreaInsets();
   const unselectedColor = '#8FA0AF';
 
   return (
@@ -34,6 +39,8 @@ export const FigmaBottomNav: React.FC<FigmaBottomNavProps> = ({
         {
           backgroundColor: '#162838',
           borderTopColor: '#1E354A',
+          height: NAV_BAR_HEIGHT + bottomInset,
+          paddingBottom: bottomInset,
           ...(Platform.OS === 'web' ? { boxShadow: '0 -4px 20px rgba(0, 0, 0, 0.25)' } : {}),
         }
       ]}>
@@ -125,6 +132,8 @@ export const FigmaBottomNav: React.FC<FigmaBottomNavProps> = ({
   );
 };
 
+const NAV_BAR_HEIGHT = 64;
+
 const styles = StyleSheet.create({
   wrapper: {
     position: 'relative',
@@ -148,7 +157,7 @@ const styles = StyleSheet.create({
   },
   navBar: {
     flexDirection: 'row',
-    height: 64,
+    height: NAV_BAR_HEIGHT,
     backgroundColor: '#162838', // Tom exato do mockup Figma
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,

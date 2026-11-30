@@ -5,13 +5,13 @@ import {
   StyleSheet, 
   TouchableOpacity, 
   ScrollView, 
-  SafeAreaView,
   ActivityIndicator,
   Alert,
   TextInput,
   Modal
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp, ThemeColors } from '../context/AppContext';
 import { AddBarModal } from './AddBarModal';
 import { EditBarAddressModal } from './EditBarAddressModal';

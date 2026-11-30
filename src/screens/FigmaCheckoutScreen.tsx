@@ -12,6 +12,7 @@ import {
   Modal
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useApp, ThemeColors } from '../context/AppContext';
 import { PixPaymentModal } from '../components/PixPaymentModal';
 import { EditBarAddressModal } from '../components/EditBarAddressModal';
@@ -50,6 +51,7 @@ export const FigmaCheckoutScreen: React.FC<FigmaCheckoutScreenProps> = ({
     requestLocation,
   } = useApp();
   const styles = useMemo(() => getStyles(theme, isDarkMode), [theme, isDarkMode]);
+  const insets = useSafeAreaInsets();
 
   const [currentStep, setCurrentStep] = useState<CheckoutStep>('location');
   const [paymentMethod, setPaymentMethod] = useState<'pix' | 'boleto_faturado' | 'credit_card'>('boleto_faturado');
@@ -895,7 +897,7 @@ export const FigmaCheckoutScreen: React.FC<FigmaCheckoutScreenProps> = ({
       </ScrollView>
 
       {/* Botão Inferior de Ação Passo a Passo */}
-      <View style={styles.bottomBar}>
+      <View style={[styles.bottomBar, { paddingBottom: 14 + insets.bottom }]}>
         {currentStep === 'location' ? (
           <TouchableOpacity 
             style={styles.ctaButton}

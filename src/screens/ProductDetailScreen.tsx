@@ -10,6 +10,7 @@ import {
   Alert
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BeverageProduct } from '../types';
 import { useApp, ThemeColors } from '../context/AppContext';
 import { getProductImage } from '../utils/productImages';
@@ -30,6 +31,7 @@ export const ProductDetailScreen: React.FC<ProductDetailScreenProps> = ({
 }) => {
   const { products, addToCart, isDarkMode, theme } = useApp();
   const styles = useMemo(() => getStyles(theme, isDarkMode), [theme, isDarkMode]);
+  const insets = useSafeAreaInsets();
   const [quantity, setQuantity] = useState(1);
 
   // Produtos para a seção "Que tal pedir também?" do Figma 123:481
@@ -205,7 +207,7 @@ export const ProductDetailScreen: React.FC<ProductDetailScreenProps> = ({
       </ScrollView>
 
       {/* Botão Inferior CTA Amarelo Fiel ao Figma 123:481: Adicionar (1) R$5,00 */}
-      <View style={styles.bottomBar}>
+      <View style={[styles.bottomBar, { paddingBottom: 14 + insets.bottom }]}>
         <TouchableOpacity 
           style={styles.ctaButton}
           onPress={handleAddToCart}

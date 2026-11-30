@@ -4,12 +4,12 @@ import {
   View, 
   Text, 
   TouchableOpacity, 
-  SafeAreaView,
   ScrollView,
   Image,
   Platform 
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { AppProvider, useApp } from './src/context/AppContext';
 import { PhoneMockupContainer } from './src/components/PhoneMockupContainer';
@@ -469,7 +469,13 @@ function MainApp() {
   const isNavHidden = activeSupplierDetail !== null || selectedProductDetail !== null || showCheckoutScreen || showCartModal;
 
   return (
-    <SafeAreaView style={[styles.outerContainer, { backgroundColor: isDarkMode ? '#070F18' : '#EAEEF3' }]}>
+    // A borda inferior fica de fora: o FigmaBottomNav (e as telas com barra fixa inferior)
+    // aplicam o inset inferior por conta própria, estendendo o próprio fundo por trás da
+    // barra de navegação do sistema (Android) ou do indicador de gestos (iOS).
+    <SafeAreaView
+      edges={['top', 'left', 'right']}
+      style={[styles.outerContainer, { backgroundColor: isDarkMode ? '#070F18' : '#EAEEF3' }]}
+    >
       <StatusBar style={isDarkMode ? 'light' : 'dark'} />
 
       {/* Container com Mockup de Celular Nativo para o App do Bar */}
@@ -520,9 +526,11 @@ function MainApp() {
 
 export default function App() {
   return (
-    <AppProvider>
-      <MainApp />
-    </AppProvider>
+    <SafeAreaProvider>
+      <AppProvider>
+        <MainApp />
+      </AppProvider>
+    </SafeAreaProvider>
   );
 }
 

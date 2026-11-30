@@ -6,9 +6,9 @@ import {
   Modal,
   TouchableOpacity,
   ScrollView,
-  SafeAreaView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp, ThemeColors } from '../context/AppContext';
 
 export type PolicyType = 'refund' | 'privacy' | 'terms' | 'cancellation';

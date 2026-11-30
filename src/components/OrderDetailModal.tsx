@@ -6,10 +6,10 @@ import {
   Modal,
   TouchableOpacity,
   ScrollView,
-  SafeAreaView,
   Image,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Order, OrderStatus } from '../types';
 import { useApp } from '../context/AppContext';
 import { getProductImage } from '../utils/productImages';

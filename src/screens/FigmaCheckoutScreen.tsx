@@ -12,6 +12,7 @@ import {
   Modal
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useAndroidBackHandler } from '../hooks/useAndroidBackHandler';
 import { useApp, ThemeColors } from '../context/AppContext';
 import { PixPaymentModal } from '../components/PixPaymentModal';
 import { EditBarAddressModal } from '../components/EditBarAddressModal';
@@ -132,6 +133,12 @@ export const FigmaCheckoutScreen: React.FC<FigmaCheckoutScreenProps> = ({
       onBack();
     }
   };
+
+  // Botão "voltar" do Android segue o mesmo fluxo da seta do cabeçalho.
+  useAndroidBackHandler(() => {
+    handleBack();
+    return true;
+  });
 
   const handleApplyCoupon = () => {
     if (typeof Alert.prompt === 'function') {

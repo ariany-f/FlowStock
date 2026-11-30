@@ -6,9 +6,9 @@ import {
   TouchableOpacity,
   ScrollView,
   Modal,
-  SafeAreaView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp, ThemeColors } from '../context/AppContext';
 import { AppNotification, NotificationType } from '../types';
 

@@ -9,14 +9,14 @@
     "userInterfaceStyle": "dark",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.ariany.flowstock",
+      "bundleIdentifier": "br.com.flowstock",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSLocationWhenInUseUsageDescription": "O FlowStock precisa da sua localização para encontrar distribuidores de bebidas mais próximos do seu bar."
       }
     },
     "android": {
-      "package": "com.ariany.flowstock",
+      "package": "br.com.flowstock",
       "versionCode": 1,
       "permissions": [
         "ACCESS_COARSE_LOCATION",

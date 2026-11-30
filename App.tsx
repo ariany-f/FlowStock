@@ -30,6 +30,7 @@ import { FigmaProfileScreen } from './src/screens/FigmaProfileScreen';
 import { FigmaLoginScreen } from './src/screens/FigmaLoginScreen';
 import { AccessPortalScreen } from './src/screens/AccessPortalScreen';
 import { SupplierAccount, BeverageProduct } from './src/types';
+import { useAndroidBackHandler } from './src/hooks/useAndroidBackHandler';
 
 function MainApp() {
   const { 
@@ -258,6 +259,42 @@ function MainApp() {
       link.href = faviconBase64;
     }
   }, [activeAppRoute]);
+
+  // Botão "voltar" do Android: fecha o que estiver aberto ou volta uma tela.
+  // Só deixa o sistema fechar o app quando já estamos na tela inicial.
+  // Modais nativos (<Modal>) recebem o "voltar" pelo próprio onRequestClose.
+  useAndroidBackHandler(() => {
+    // Fora do app do bar (ex.: Login) ou no Checkout, a própria tela trata o
+    // "voltar" (elas têm passos internos).
+    if (activeAppRoute !== 'bar' || showCheckoutScreen) return false;
+
+    if (showCartModal) {
+      setShowCartModal(false);
+      return true;
+    }
+
+    if (showBarModal) {
+      setShowBarModal(false);
+      return true;
+    }
+
+    if (selectedProductDetail) {
+      setSelectedProductDetail(null);
+      return true;
+    }
+
+    if (activeSupplierDetail) {
+      setActiveSupplierDetail(null);
+      return true;
+    }
+
+    if (currentTab !== 'home') {
+      setCurrentTab('home');
+      return true;
+    }
+
+    return false;
+  });
 
   // 1. Se a rota for o Painel Master Admin
   if (activeAppRoute === 'admin') {

@@ -12,6 +12,7 @@ import {
   Platform
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useAndroidBackHandler } from '../hooks/useAndroidBackHandler';
 import { useApp } from '../context/AppContext';
 import { MfaChannel } from '../types';
 
@@ -343,24 +344,32 @@ export const FigmaLoginScreen: React.FC<FigmaLoginScreenProps> = ({
     }
   };
 
+  const handleBack = () => {
+    if (mode === 'mfa') {
+      cancelMfa();
+      setMode('login');
+    } else if (mode === 'signup' && signupStep > 1) {
+      setSignupStep((signupStep - 1) as SignupStep);
+    } else if (mode === 'signup') {
+      setMode('login');
+    } else {
+      onBack();
+    }
+  };
+
+  // Botão "voltar" do Android segue o mesmo fluxo da seta do cabeçalho.
+  useAndroidBackHandler(() => {
+    handleBack();
+    return true;
+  });
+
   return (
     <SafeAreaView style={styles.safeArea}>
       {/* Header Fiel ao Figma */}
       <View style={styles.topBar}>
         <TouchableOpacity 
           style={styles.iconBtn} 
-          onPress={() => {
-            if (mode === 'mfa') {
-              cancelMfa();
-              setMode('login');
-            } else if (mode === 'signup' && signupStep > 1) {
-              setSignupStep((signupStep - 1) as SignupStep);
-            } else if (mode === 'signup') {
-              setMode('login');
-            } else {
-              onBack();
-            }
-          }} 
+          onPress={handleBack} 
           activeOpacity={0.7}
         >
           <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
